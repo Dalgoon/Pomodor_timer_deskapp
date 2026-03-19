@@ -1,0 +1,118 @@
+:root {
+  --primary: #ff6b6b;
+  --bg: #eee;
+}
+[data-theme="blue"] { --primary: #4facfe; }
+[data-theme="purple"] { --primary: #a18cd1; }
+[data-theme="green"] { --primary: #43e97b; }
+
+body {
+  margin: 0; padding: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: transparent;
+  user-select: none;
+}
+
+.app-container {
+  width: 280px; height: 280px;
+  position: relative;
+  background: var(--bg);
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center; justify-content: center;
+}
+
+/* no-drag native css removed to favor JS drag */
+
+.analog-timer {
+  position: absolute;
+  top: 0; left: 0;
+  width: 280px; height: 280px;
+}
+.timer-bg { stroke: #ddd; stroke-width: 1; }
+.pie-slice { fill: var(--primary); transition: d 0.2s linear; }
+
+.tick-text { fill: #444; font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+
+.center-control {
+  position: absolute;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.05);
+  border: 1px dashed rgba(0,0,0,0.2);
+  cursor: ns-resize;
+  z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+}
+.center-control:hover { background: rgba(0,0,0,0.1); }
+
+.digital-clock {
+  position: absolute;
+  bottom: 50px;
+  font-size: 22px; font-weight: bold;
+  color: #333;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.mode-label {
+  position: absolute;
+  top: 60px;
+  font-size: 14px; font-weight: bold;
+  color: var(--primary);
+  letter-spacing: 2px;
+}
+
+.settings-btn {
+  position: absolute;
+  right: 15px; top: 130px;
+  font-size: 20px; cursor: pointer;
+  z-index: 20; color: #555;
+  transition: transform 0.2s;
+}
+.settings-btn:hover { transform: rotate(45deg); }
+
+.settings-panel {
+  position: absolute;
+  top: 0; left: 0;
+  width: 280px; height: 280px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 50%;
+  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column;
+  align-items: center; justify-content: center;
+  z-index: 30;
+  box-sizing: border-box;
+  padding: 30px;
+}
+.settings-panel.hidden { display: none; }
+.settings-panel h3 { margin: 0 0 15px 0; font-size: 18px; color: #333; }
+.setting-row { margin: 6px 0; font-size: 12px; display: flex; width: 100%; justify-content: space-between; align-items: center; color: #555; }
+.setting-row input, .setting-row select { width: 70px; padding: 2px 5px; border-radius: 4px; border: 1px solid #ccc; outline: none; }
+button { padding: 4px 15px; border-radius: 20px; border: none; background: #555; color: white; cursor: pointer; }
+button:hover { background: #333; }
+#close-app { background: #ff6b6b; }
+#close-app:hover { background: #ff5252; }
+
+/* MINI MODE */
+body.mini-mode {
+  width: 140px; height: 140px;
+}
+body.mini-mode .app-container {
+  width: 140px; height: 140px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+body.mini-mode .analog-timer {
+  width: 140px; height: 140px;
+}
+body.mini-mode .center-control,
+body.mini-mode .digital-clock,
+body.mini-mode .mode-label,
+body.mini-mode .settings-btn,
+body.mini-mode .settings-panel,
+body.mini-mode #ticks-container {
+  display: none !important;
+}

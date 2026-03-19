@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pomodoro Timer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="red">
+  <div class="app-container" id="app-container">
+    <svg class="analog-timer" id="analog-timer" viewBox="0 0 280 280">
+      <circle class="timer-bg" cx="140" cy="140" r="130" fill="#fcfcfc" />
+      <path id="pie-slice" class="pie-slice" />
+      <g id="ticks-container"></g>
+    </svg>
+    
+    <div class="center-control" id="center-control" title="Scroll to adjust time / Click to start"></div>
+    <div class="digital-clock" id="digital-clock">25:00</div>
+    
+    <div class="mode-label" id="mode-label">WORK</div>
+    
+    <div class="settings-btn" id="settings-btn">⚙️</div>
+  </div>
+
+  <div class="settings-panel hidden" id="settings-panel">
+    <h3>Settings</h3>
+    <div class="setting-row">
+      <label>Work Time (min)</label>
+      <input type="number" id="work-time" value="25" min="1" max="60" />
+    </div>
+    <div class="setting-row">
+      <label>Break Time (min)</label>
+      <input type="number" id="break-time" value="5" min="1" max="60" />
+    </div>
+    <div class="setting-row">
+      <label>Theme</label>
+      <select id="theme-selector">
+        <option value="red">Tomato</option>
+        <option value="blue">Ocean</option>
+        <option value="purple">Midnight</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <label>Alarm Sound</label>
+      <select id="sound-selector">
+        <option value="bell.mp3">Bell</option>
+        <option value="chime.mp3">Chime</option>
+        <option value="ding.mp3">Ding</option>
+        <option value="digital.mp3">Digital</option>
+        <option value="soft.mp3">Soft Drop</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <label>Always on Top</label>
+      <input type="checkbox" id="always-on-top" />
+    </div>
+    <div class="setting-row" style="margin-top: 15px; justify-content: center; gap: 10px;">
+      <button id="close-app">Quit</button>
+      <button class="close-settings" id="close-settings">Close</button>
+    </div>
+  </div>
+  
+  <script src="renderer.js"></script>
+</body>
+</html>
